@@ -155,6 +155,11 @@ public static class SmokeTests
         Assert(_publisher is not null, "the OTPublisher constructor returned null.");
         Assert(_publisher!.Handle != NativeHandle.Zero, "OTPublisher has no native handle.");
 
+        Assert(_publisher.RespondsToSelector(new Selector("setTargetScalabilityMode:error:")),
+            "the 2.36 publisher scalability selector is missing.");
+        _publisher.CaptionsInputLanguage = "en-US";
+        Assert(_publisher.CaptionsInputLanguage == "en-US", "captions language did not round-trip.");
+
         Report("publisher constructed (never published — no session:publish:error: call is made)");
     }
 

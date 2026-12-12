@@ -67,19 +67,9 @@ public class PackageLayoutTests
         // resource is what carries it along. This is the check that a future switch to a leaner
         // staging step in fetch-opentok.sh does not quietly drop the extras.
         //
-        // PrivacyInfo.xcprivacy is the one with teeth. Apple requires a privacy manifest from every
-        // SDK that declares required-reason API use, and an app submitted without the one its
-        // dependencies ship is rejected at App Store review — a failure that surfaces to a
-        // *consumer*, at the worst possible moment, and never here.
-        //
-        // (At 2.27.1 this test asserted selfie_segmentation.tflite instead. That model is gone as
-        // of 2.3x: the ML video transformers moved to a separate OpenTokTransformers library this
-        // package does not bind, which is also why the payload roughly halved — see
-        // Packages.MinPayloadBytes.)
         var names = Packages.NativePayload(PayloadTargetFramework);
-
-        Assert.Contains(names, n => n.EndsWith("PrivacyInfo.xcprivacy", StringComparison.Ordinal));
-        Assert.Contains(names, n => n.Contains("VonageWebRTC_Privacy.bundle/", StringComparison.Ordinal));
+        foreach (var slice in new[] { "ios-arm64", "ios-arm64_x86_64-simulator" })
+            Assert.Contains($"OpenTok.xcframework/{slice}/OpenTok.framework/PrivacyInfo.xcprivacy", names);
     }
 
     [Fact]
@@ -195,9 +185,27 @@ public class PackageLayoutTests
         Assert.Contains(names, n => n.EndsWith("ns_model_1.tflite", StringComparison.Ordinal));
         Assert.Contains(names, n => n.EndsWith("ns_model_2.tflite", StringComparison.Ordinal));
 
-        // Apple requires a privacy manifest from every SDK declaring required-reason API use, and
-        // an app submitted without one its dependencies ship is rejected at review.
-        Assert.Contains(names, n => n.Contains("_Privacy.bundle/", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(Packages.Id, "71d39b81212f853d5a0dd38ed57d4088fa393f24c4faf625ab10e8d97bf0bb79")]
+    [InlineData(Packages.TransformersId, "367efcbb17cf9dcee56a3cb7d17fd5bb578493570b69fdd4573e930bdb4343ce")]
+    public void Packed_framework_matches_every_file_in_the_vendor_archive(string id, string expected)
+    {
+        // Compute these pins on the archives selected by build/checksums.txt. The SDK adds a
+        // top-level MSBuild manifest alongside the framework when it packs the resources.
+        using var package = Packages.OpenPackage(id);
+        using var payload = Packages.OpenNativePayload(package, PayloadTargetFramework, id);
+        var manifest = new System.Text.StringBuilder();
+        foreach (var file in payload.Entries.Where(e => e.FullName.Contains(".xcframework/") && e.Name.Length > 0)
+                     .OrderBy(e => e.FullName, StringComparer.Ordinal))
+        {
+            using var stream = file.Open();
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant();
+            manifest.Append(hash).Append("  ").Append(file.FullName).Append('\n');
+        }
+        var digest = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(manifest.ToString()));
+        Assert.Equal(expected, Convert.ToHexString(digest).ToLowerInvariant());
     }
 
     [Fact]

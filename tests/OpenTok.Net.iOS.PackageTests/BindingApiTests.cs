@@ -85,6 +85,7 @@ public class BindingApiTests
                 ("CodecChange", 8L),
                 ("ResolutionChange", 9L),
                 ("VideoInterruption", 10L),
+                ("SenderQualityRestriction", 11L),
             ],
             api.EnumMembersOf("OpenTok.Net.iOS.OTSubscriberVideoEventReason"));
     }

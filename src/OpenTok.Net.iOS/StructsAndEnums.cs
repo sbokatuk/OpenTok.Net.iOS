@@ -95,7 +95,8 @@ namespace OpenTok.Net.iOS
         SessionUnableToSendSignal = 1550,
         SessionInternalError = 2000,
         SessionEncryptionSecretMissing = 6000,
-        SessionInvalidEncryptionSecret = 6004
+        SessionInvalidEncryptionSecret = 6004,
+        SessionEncryptionNotEnabled = 6007
     }
 
     /// <summary>The <c>code</c> of an <see cref="OTError"/> reported to a publisher's delegate.</summary>
@@ -108,7 +109,10 @@ namespace OpenTok.Net.iOS
         PublisherInternalError = 2000,
         PublisherEncryptionInternalError = 6001,
         /// <summary>End-to-end encryption is on and the negotiated codec does not support it.</summary>
-        EncryptionUnsupportedCodec = 6005
+        EncryptionUnsupportedCodec = 6005,
+        CaptionsChangeRateLimitError = 5010,
+        InvalidScalabilityMode = 6006,
+        EncryptionNotEnabled = 6007
     }
 
     /// <summary>The <c>code</c> of an <see cref="OTError"/> reported to a subscriber's delegate.</summary>
@@ -127,7 +131,9 @@ namespace OpenTok.Net.iOS
         OTSubscriberDecryptionInternalError = 6002,
         EncryptionSecretMismatch = 6003,
         /// <summary>End-to-end encryption is on and the negotiated codec does not support it.</summary>
-        DecryptionUnsupportedCodec = 6006
+        DecryptionUnsupportedCodec = 6006,
+        CaptionsChangeRateLimitError = 5010,
+        EncryptionNotEnabled = 6007
     }
 
     /// <summary>Values for <see cref="OTVideoFrame.Orientation"/>.</summary>
@@ -223,7 +229,8 @@ namespace OpenTok.Net.iOS
         /// <summary>The decoded resolution changed.</summary>
         ResolutionChange = 9,
         /// <summary>Video stopped arriving without the track being disabled.</summary>
-        VideoInterruption = 10
+        VideoInterruption = 10,
+        SenderQualityRestriction = 11
     }
 
     /// <summary>
@@ -238,7 +245,18 @@ namespace OpenTok.Net.iOS
         Unknown = 1,
         Bandwidth = 2,
         PacketLoss = 3,
-        NetworkConditionChange = 4
+        NetworkConditionChange = 4,
+        NoSubscribers = 5,
+        DownstreamConstraint = 6
+    }
+
+    public enum OTQualityRestriction
+    {
+        Unknown = 0,
+        None = 1,
+        Spatial = 2,
+        Temporal = 3,
+        SpatialAndTemporal = 4
     }
 
     /// <summary>Overall link health — see <see cref="OTTransportStats.NetworkCondition"/>.</summary>
