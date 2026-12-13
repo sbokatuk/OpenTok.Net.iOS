@@ -6,22 +6,9 @@
       Net.Agora.iOS repository uses for its own packages, and the scheme the original
       OpenTok.Net.iOS package already shipped under (see sbokatuk/OpenTok.Net's changeversions.sh).
 
-      OpenTokIosVersion pins the vendored SDK: OTXCFramework 2.34.1, fetched from the URL its own
-      CocoaPods podspec declares (https://cdn.cocoapods.org/Specs/e/7/8/OTXCFramework/2.34.1/
-      OTXCFramework.podspec.json -> source.http) rather than through CocoaPods itself — this is a
-      binding project, not a pod consumer. See build/fetch-opentok.sh.
-
-      2.34.1 brings this repository level with sbokatuk/OpenTok.Net.Android, which binds
-      opentok-android-sdk 2.34.1 — the two platforms of one product had drifted seven minor
-      releases apart. Two consequences beyond the version string, both of them breaking:
-
-        * The pod's own floor moved from iOS 13.0 to iOS 15.0 ("platforms": {"ios": "15.0"}), so
-          SupportedOSPlatformVersion moves with it in src/OpenTok.Net.iOS/OpenTok.Net.iOS.csproj.
-          An app still targeting iOS 13 or 14 cannot take this package.
-        * The bound API surface changed — OTSubscriberKit is now bound as its own type rather than
-          folded into OTSubscriber, the delegate protocols are typed with the header's own
-          OTPublisherKit/OTSubscriberKit parameters, and OTVideoViewScaleBehavior's members are no
-          longer named "t" and "ll". See docs/release-notes for the full list.
+      OpenTokIosVersion selects both Vonage XCFramework downloads from their CocoaPods
+      specifications. Verify the archive checksums, minimum iOS version, linker dependencies,
+      and changes to public Objective-C headers on each SDK update.
 
       The fourth component belongs to this repository and advances when the binding changes while
       the native artifact stays put.
@@ -40,8 +27,8 @@
       URL. A version that does not sort above what is already on nuget.org makes this package
       permanently invisible to `dotnet add package`.
     -->
-    <OpenTokIosVersion>2.34.1</OpenTokIosVersion>
-    <OpenTokBindingRevision>2</OpenTokBindingRevision>
+    <OpenTokIosVersion>2.36.0</OpenTokIosVersion>
+    <OpenTokBindingRevision>1</OpenTokBindingRevision>
     <VersionPrefix>$(OpenTokIosVersion).$(OpenTokBindingRevision)</VersionPrefix>
 
     <Authors>s.bokatuk</Authors>

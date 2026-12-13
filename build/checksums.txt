@@ -36,3 +36,6 @@ OpenTok-iOS-2.34.1 7d9831ff5df7d2caecb0f9eac72fc05e20d2c86edc13e8a4fabe28b615d6e
 # The transformers archive is versioned in lockstep with the core SDK and published from the same
 # S3 bucket, under vonage-ios-sdk-transformers-<version>.zip.
 OpenTok-iOS-Transformers-2.34.1 58ab756724820f7c5422d0c75c0ced3f072a579e64653968d9a1c7468877baa3
+
+OpenTok-iOS-2.36.0 51f1b4dca9db75b5025d8740e315b09e6bb9d4cb88380713173d3a80a6f76423
+OpenTok-iOS-Transformers-2.36.0 d55914ed64b3f3eb4c89628f01f13cb6de3b22e507602c4121edf72dac56ec79

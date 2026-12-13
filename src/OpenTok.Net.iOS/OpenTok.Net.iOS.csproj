@@ -26,12 +26,9 @@
     <CheckEolWorkloads>false</CheckEolWorkloads>
 
     <!--
-      OTXCFramework's own minimum per its podspec ("platforms": {"ios": "15.0"}). Raised from 13.0
-      by the 2.34.1 bump — that is the SDK's floor, not a choice made here, and an app targeting
-      iOS 13 or 14 cannot consume this package. Verify against the podspec on every SDK bump; the
-      value is not derivable from anything else in this repository.
+      OTXCFramework 2.36.0 declares iOS 17.0 in its CocoaPods specification.
     -->
-    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
 
     <IsBindingProject>true</IsBindingProject>
     <!--

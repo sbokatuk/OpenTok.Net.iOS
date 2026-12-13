@@ -225,9 +225,9 @@ namespace OpenTok.Net.iOS
         [Export("reportIssue:")]
         void ReportIssue([NullAllowed] out string issueId);
 
-        // -(void)setEncryptionSecret:(NSString * _Nonnull)secret error:(OTError * _Nullable * _Nullable)error;
+        // -(void)setEncryptionSecret:(NSString * _Nullable)secret error:(OTError * _Nullable * _Nullable)error;
         [Export("setEncryptionSecret:error:")]
-        void SetEncryptionSecret(string secret, [NullAllowed] out OTError error);
+        void SetEncryptionSecret([NullAllowed] string secret, [NullAllowed] out OTError error);
     }
 
     interface IOTSessionDelegate
@@ -497,6 +497,15 @@ namespace OpenTok.Net.iOS
         // @property (nonatomic) BOOL publishCaptions;
         [Export("publishCaptions")]
         bool PublishCaptions { get; set; }
+
+        [NullAllowed, Export("captionsInputLanguage", ArgumentSemantic.Copy)]
+        string CaptionsInputLanguage { get; set; }
+
+        [NullAllowed, Export("targetScalabilityMode")]
+        string TargetScalabilityMode { get; }
+
+        [Export("setTargetScalabilityMode:error:")]
+        void SetTargetScalabilityMode([NullAllowed] string mode, [NullAllowed] out NSError error);
 
         // @property (retain, nonatomic) id<OTVideoCapture> _Nullable videoCapture;
         [NullAllowed, Export("videoCapture", ArgumentSemantic.Strong)]
@@ -1166,9 +1175,7 @@ namespace OpenTok.Net.iOS
         [Export("getPlaneStride:")]
         int GetPlaneStride(int plane);
 
-        // -(void)setMetadata:(NSData * _Nonnull)data error:(OTError * _Nullable *)error;
-        [Export("setMetadata:error:")]
-        void SetMetadata(NSData data, [NullAllowed] out OTError error);
+
     }
 
     interface IOTVideoCaptureConsumer
@@ -1605,6 +1612,12 @@ namespace OpenTok.Net.iOS
         // @property (readonly) int64_t totalFreezesDuration;
         [Export("totalFreezesDuration")]
         long TotalFreezesDuration { get; }
+
+        [Export("senderQualityRestriction")]
+        OTQualityRestriction SenderQualityRestriction { get; }
+
+        [Export("remotePublisherQualityRestriction")]
+        OTQualityRestriction RemotePublisherQualityRestriction { get; }
 
         // @property (readonly, nullable) NSString *codec;
         [NullAllowed, Export("codec")]
